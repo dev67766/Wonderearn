@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayPal Payment - Wonder Earn</title>
+<style>
+body {
+  background: linear-gradient(45deg, #003087, #009cde);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 50px;
+  color: white;
+}
+.container {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  display: inline-block;
+  animation: zoomIn 0.8s ease;
+}
+input, button {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+  border: none;
+}
+button {
+  background: #003087;
+  color: white;
+  cursor: pointer;
+}
+.back-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+}
+@keyframes zoomIn { from {transform: scale(0.9);opacity: 0;} to {transform: scale(1);opacity: 1;} }
+</style>
+</head>
+<body>
+<div class="back-btn" onclick="window.location.href='checkout.html'">← Back</div>
+<div class="container">
+  <h2>PayPal Payment</h2>
+  <input type="email" placeholder="Enter PayPal Email">
+  <button onclick="alert('PayPal Invoice Sent!')">Pay Now</button>
+</div>
+</body>
+</html>

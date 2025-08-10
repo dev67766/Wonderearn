@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Wonder Earn</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  text-align: center;
+  padding-top: 50px;
+}
+.container {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  display: inline-block;
+  animation: fadeIn 1s ease;
+}
+select, button {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+  border: none;
+}
+button {
+  background: #6a11cb;
+  color: white;
+  cursor: pointer;
+}
+.back-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+}
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+</style>
+</head>
+<body>
+<div class="back-btn" onclick="window.location.href='dashboard.html'">← Back</div>
+<div class="container">
+  <h2>Checkout</h2>
+  <label>Select Country:</label><br>
+  <select id="country">
+    <option value="">-- Select --</option>
+    <option value="india">India</option>
+    <option value="usa">USA</option>
+    <option value="uk">UK</option>
+    <option value="other">Other</option>
+  </select><br>
+  <button onclick="proceed()">Proceed to Payment</button>
+</div>
+<script>
+function proceed(){
+  let country = document.getElementById("country").value;
+  if(country === "india"){
+    window.location.href = "upi.html";
+  } else if(country){
+    window.location.href = "paypal.html";
+  } else {
+    alert("Please select your country");
+  }
+}
+</script>
+</body>
+</html>

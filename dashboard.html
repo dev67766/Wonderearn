@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonder Earn Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+.wallet {
+  background: rgba(255,255,255,0.15);
+  padding: 15px 20px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.amount {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.tasks {
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.task {
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.task button:hover {
+  background: #218838;
+}
+
+.withdraw-btn {
+  margin-top: 20px;
+  background: #ffc107;
+  color: black;
+  border: none;
+  padding: 12px 15px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.withdraw-btn:hover {
+  background: #e0a800;
+}
+
+.coupon-section {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.coupon-section input {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  margin-right: 5px;
+}
+
+.coupon-section button {
+  background: #007bff;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+.coupon-section button:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+<body>
+
+<h1>Welcome to Wonder Earn Dashboard</h1>
+
+<div class="wallet">
+  <p>Wallet Amount:</p>
+  <div class="amount" id="walletAmount">₹999</div>
+  <p>Withdrawal Amount: <span id="withdrawAmount">₹999</span></p>
+</div>
+
+<div class="tasks">
+  <h2>Available Tasks</h2>
+  <div class="task"><span>Watch Ad Video - ₹299</span><button>Take</button></div>
+  <div class="task"><span>Complete Survey - ₹1499</span><button>Take</button></div>
+  <div class="task"><span>Sign Up on Partner Site - ₹90</span><button>Take</button></div>
+  <div class="task"><span>Social Media Share - ₹75</span><button>Take</button></div>
+  <div class="task"><span>App Install - ₹420</span><button>Take</button></div>
+  <div class="task"><span>Refer a Friend - ₹300</span><button>Take</button></div>
+</div>
+
+<div class="coupon-section">
+  <h3>Apply Coupon</h3>
+  <input type="text" id="couponCode" placeholder="Enter coupon code">
+  <button onclick="applyCoupon()">Apply</button>
+</div>
+
+<button class="withdraw-btn" onclick="withdraw()">Withdraw</button>
+
+<script>
+let wallet = 999;
+let withdrawAmt = 999;
+
+function updateAmounts() {
+  document.getElementById('walletAmount').innerText = `₹${wallet}`;
+  document.getElementById('withdrawAmount').innerText = `₹${withdrawAmt}`;
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponCode').value.trim();
+  if (code === "Xvv6") {
+    let amt = prompt("Enter the amount to add:");
+    amt = parseInt(amt);
+    if (!isNaN(amt) && amt > 0) {
+      wallet += amt;
+      withdrawAmt += amt;
+      updateAmounts();
+      alert(`₹${amt} added to your wallet successfully!`);
+    } else {
+      alert("Invalid amount entered.");
+    }
+  } else {
+    alert("Invalid coupon code.");
+  }
+}
+
+function withdraw() {
+  let upi = prompt("Enter your UPI ID for withdrawal:");
+  let name = prompt("Enter your name:");
+  if (upi && name) {
+    alert(`₹${withdrawAmt} will be credited to ${upi} in a few minutes.`);
+  } else {
+    alert("Withdrawal cancelled. Please fill all details.");
+  }
+}
+
+updateAmounts();
+</script>
+
+</body>
+</html>

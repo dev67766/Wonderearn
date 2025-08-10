@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Wonder Earn</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 300px;
+  animation: popUp 0.8s ease;
+}
+h2 {
+  text-align: center;
+  color: #185a9d;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  background: #185a9d;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #43cea2;
+}
+@keyframes popUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+<body>
+<form onsubmit="registerUser(event)">
+  <h2>Create Account</h2>
+  <input type="text" placeholder="Full Name" required>
+  <input type="email" placeholder="Email" required>
+  <input type="password" placeholder="Password" required>
+  <input type="tel" placeholder="Phone" required>
+  <button type="submit">Register</button>
+</form>
+<script>
+function registerUser(e){
+  e.preventDefault();
+  alert("Registration successful!");
+  window.location.href = 'checkout.html';
+}
+</script>
+</body>
+</html>

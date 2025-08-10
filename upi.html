@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aqua Fresh Payment - Powered by FIRST FRONT</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f7fb;
+        overflow-x: hidden;
+    }
+    /* Splash Screen */
+    #splash {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 1000;
+        animation: fadeOut 3s ease forwards;
+        animation-delay: 2.5s;
+    }
+    #splash h1 { font-size: 28px; margin: 0; animation: fadeIn 1s ease; }
+    #splash p { font-size: 16px; animation: fadeIn 1.5s ease; }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+    /* Main Layout */
+    .container {
+        display: flex;
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+        margin-top: 50px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .methods {
+        width: 30%;
+        border-right: 1px solid #ddd;
+    }
+    .methods button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: none;
+        border: none;
+        text-align: left;
+        font-size: 16px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.3s;
+    }
+    .methods button.active, .methods button:hover {
+        background: #f0f8ff;
+        font-weight: bold;
+    }
+    .payment-panel {
+        width: 70%;
+        padding: 20px;
+    }
+
+    /* UPI Payment */
+    .upi-section {
+        text-align: center;
+    }
+    .upi-section h2 { margin-bottom: 10px; }
+    .qr-code {
+        margin: 20px auto;
+        background: white;
+        padding: 10px;
+        border: 2px solid #00c6ff;
+        display: inline-block;
+        border-radius: 12px;
+    }
+    .amount {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    .copy-btn {
+        background: #0072ff;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .countdown {
+        margin-top: 10px;
+        color: red;
+        font-weight: bold;
+    }
+
+    /* Trust Badges */
+    .trust-badges {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .trust-badges img {
+        height: 40px;
+    }
+</style>
+</head>
+<body>
+
+<div id="splash">
+    <h1>💧 Aqua Fresh Payment Processing</h1>
+    <p>Powered by FIRST FRONT</p>
+</div>
+
+<div class="container">
+    <div class="methods">
+        <button class="active" onclick="showPanel('upi')">UPI</button>
+        <button onclick="showPanel('debit')">Debit Card</button>
+        <button onclick="showPanel('credit')">Credit Card</button>
+        <button onclick="showPanel('wallet')">Wallets</button>
+        <button onclick="showPanel('netbanking')">Netbanking</button>
+    </div>
+    <div class="payment-panel" id="payment-panel">
+        <!-- UPI Panel -->
+        <div id="upi" class="upi-section">
+            <h2>Pay via UPI</h2>
+            <div class="qr-code">
+                <!-- Inline SVG QR -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+                    <rect width="200" height="200" fill="#fff"/>
+                    <image href="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=7404193564@ptaxis&pn=First%20Front&am=999&cu=INR" height="200" width="200"/>
+                </svg>
+            </div>
+            <div class="amount">Amount: ₹999</div>
+            <button class="copy-btn" onclick="copyUPI()">Copy UPI ID</button>
+            <div class="countdown" id="countdown">Payment link expires in 10:00</div>
+        </div>
+
+        <!-- Other Panels (dummy) -->
+        <div id="debit" style="display:none; opacity:0.5;">Debit Card option coming soon.</div>
+        <div id="credit" style="display:none; opacity:0.5;">Credit Card option coming soon.</div>
+        <div id="wallet" style="display:none; opacity:0.5;">Wallets option coming soon.</div>
+        <div id="netbanking" style="display:none; opacity:0.5;">Netbanking option coming soon.</div>
+    </div>
+</div>
+
+<div class="trust-badges">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/PCI_DSS_logo.svg/2560px-PCI_DSS_logo.svg.png" alt="PCI DSS">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/SSL_Secure_Logo.svg" alt="SSL Secure">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Mastercard-logo.svg" alt="Mastercard">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/RuPay_Logo.svg" alt="RuPay">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Paytm_Logo.png" alt="Paytm">
+</div>
+
+<script>
+function showPanel(panelId) {
+    document.querySelectorAll('.payment-panel > div').forEach(div => div.style.display = 'none');
+    document.getElementById(panelId).style.display = 'block';
+    document.querySelectorAll('.methods button').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function copyUPI() {
+    navigator.clipboard.writeText("firstfront@ptaxis").then(() => {
+        alert("UPI ID copied to clipboard!");
+    });
+}
+
+// Countdown Timer
+let time = 600;
+let countdownEl = document.getElementById('countdown');
+setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    seconds = seconds < 10 ? '0' + seconds : seconds;
+    countdownEl.textContent = `Payment link expires in ${minutes}:${seconds}`;
+    if (time > 0) time--;
+}, 1000);
+</script>
+
+</body>
+</html>

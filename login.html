@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Wonder Earn</title>
+<style>
+body {
+  background: linear-gradient(135deg, #ff6600, #ffcc00);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 50px;
+}
+.login-box {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: inline-block;
+  animation: slideDown 1s ease;
+}
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+}
+button {
+  background: #ff6600;
+  border: none;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 90%;
+  border-radius: 5px;
+}
+.back-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+@keyframes slideDown { from{transform:translateY(-50px);opacity:0} to{transform:translateY(0);opacity:1} }
+</style>
+</head>
+<body>
+<div class="back-btn" onclick="window.location.href='index.html'">← Back</div>
+<div class="login-box">
+  <h2>Login</h2>
+  <input type="text" id="userid" placeholder="User ID">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+<script>
+function login(){
+  let id = document.getElementById("userid").value;
+  let pass = document.getElementById("password").value;
+  if(id === "diwa@9671" && pass === "7899"){
+    localStorage.setItem("wallet", 999);
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Invalid credentials");
+  }
+}
+</script>
+</body>
+</html>
